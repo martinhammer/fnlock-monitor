@@ -1,0 +1,6 @@
+{
+  "uuid": "asus-fnlock-status@zenbook.local",
+  "name": "ASUS Fn Lock Status",
+  "description": "Shows whether the top row sends F1-F12 or media keys. Reads /run/fnlock/state, written by the fnlock-monitor service.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"]
+}

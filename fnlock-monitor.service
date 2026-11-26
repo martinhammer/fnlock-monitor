@@ -1,0 +1,15 @@
+[Unit]
+Description=Publish ASUS Fn-lock state to /run/fnlock/state
+After=systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStartPre=-modprobe asus_nb_wmi
+ExecStart=/usr/local/sbin/fnlock-monitor
+RuntimeDirectory=fnlock
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
