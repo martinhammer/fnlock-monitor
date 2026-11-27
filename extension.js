@@ -11,9 +11,6 @@ const STATE_FILE = '/run/fnlock/state';
 // If the indicator shows the opposite of what the keys do, change this to '0'.
 const FKEYS_VALUE = '1';
 
-// Opacity of the top bar icon in Media mode (0-255)
-const MEDIA_OPACITY = 128;
-
 const FnLockToggle = GObject.registerClass(
 class FnLockToggle extends QuickSettings.QuickToggle {
     _init(gicon) {
@@ -60,17 +57,17 @@ class FnLockIndicator extends QuickSettings.SystemIndicator {
         const value = this._readState();
 
         if (value === FKEYS_VALUE) {
-            this._show(this._iconFkeys, 255, 'F1–F12', true);
+            this._show(this._iconFkeys, 'F1–F12', true);
         } else if (value === '0' || value === '1') {
-            this._show(this._iconMedia, MEDIA_OPACITY, 'Media keys', false);
+            this._show(this._iconMedia, 'Media keys', false);
         } else {
             this._icon.visible = false;
             this._toggle.set({gicon: this._iconMedia, subtitle: 'Unavailable', checked: false});
         }
     }
 
-    _show(gicon, opacity, subtitle, checked) {
-        this._icon.set({gicon, opacity, visible: true});
+    _show(gicon, subtitle, checked) {
+        this._icon.set({gicon, visible: true});
         this._toggle.set({gicon, subtitle, checked});
     }
 
